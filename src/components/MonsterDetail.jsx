@@ -89,7 +89,7 @@ export default function MonsterDetail({ onJoinFight }) {
                 )}
                 {joined && <Alert>{monster.name} joined the fight!</Alert>}
 
-                <button onClick={handleJoinFight}>Join Fight</button>
+                <button onClick={handleJoinFight} className="btn btn-join w-25">Join Fight</button>
             </div>
         );
     }

@@ -110,14 +110,19 @@ export default function TurnTracker(
                 className="btn btn-join w-25">
                 Clear Battle
             </button>
-            <label htmlFor="hp-amount">Change Fighter HP </label>
-            <input
-                id="hp-amount"
-                type="number"
-                min="0"
-                value={amount}
-                onChange={(e) => setAmount(e.target.value)}
-            />
+            <div className="d-inline-flex align-items-center gap-2 ms-3">
+                <label htmlFor="hp-amount">Update Health </label>
+                <input
+                    className="form-control"
+                    style={{ width: "6rem" }}
+
+                    id="hp-amount"
+                    type="number"
+                    min="0"
+                    value={amount}
+                    onChange={(e) => setAmount(e.target.value)}
+                />
+            </div>
 
 
             <ol className="list-group list-group-numbered">
