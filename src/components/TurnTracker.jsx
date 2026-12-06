@@ -58,38 +58,58 @@ export default function TurnTracker(
 
 
     return (
-
-
-
         <div>
             <h1>Tracker</h1>
-            <form onSubmit={handleAdd}>
-                <label htmlFor="fighter-name">Name</label>
-                <input
-                    id="fighter-name"
-                    value={name}
-                    onChange={(n) => setName(n.target.value)}
-                />
+            <h3>Add Fighter</h3>
 
-                <label htmlFor="fighter-initiative">Initiative</label>
-                <input
-                    id="fighter-initiative"
-                    type="number"
-                    value={initiative}
-                    onChange={(i) => setInitiative(i.target.value)}
-                />
-                <label htmlFor="fighter-hp">HP</label>
-                <input
-                    id="fighter-hp"
-                    type="number"
-                    value={hp}
-                    onChange={(h) => setHP(h.target.value)}
-                />
-                <button type="submit">Join Battle</button>
+            <form onSubmit={handleAdd} className="row g-3 mb-3">
+                <div className="col-12 col-md-4">
+                    <label htmlFor="fighter-name">Name</label>
+                    <input
+                        id="fighter-name"
+                        className="form-control"
+                        value={name}
+                        onChange={(n) => setName(n.target.value)}
+                    />
+                </div>
+
+                <div className="col-6 col-md-3">
+                    <label htmlFor="fighter-initiative">Initiative</label>
+                    <input
+                        id="fighter-initiative"
+                        className="form-control"
+                        type="number"
+                        value={initiative}
+                        onChange={(i) => setInitiative(i.target.value)}
+                    />
+                </div>
+
+                <div className="col-6 col-md-3">
+                    <label htmlFor="fighter-hp">HP</label>
+                    <input
+                        id="fighter-hp"
+                        className="form-control"
+                        type="number"
+                        value={hp}
+                        onChange={(h) => setHP(h.target.value)}
+                    />
+                </div>
+                <button type="submit" className="btn btn-join w-100">Join Battle</button>
 
             </form>
 
 
+            <h2>Round: {round} </h2>
+            <button
+                onClick={(handleTurn)} disabled={sortedFighters.length === 0}
+                className="btn btn-join w-25">
+                Next Turn
+            </button>
+            <button
+                onClick={(handleClearBattle)}
+                className="btn btn-join w-25">
+                Clear Battle
+            </button>
             <label htmlFor="hp-amount">Change Fighter HP </label>
             <input
                 id="hp-amount"
@@ -99,19 +119,40 @@ export default function TurnTracker(
                 onChange={(e) => setAmount(e.target.value)}
             />
 
-            <h2>Round: {round} </h2>
-            <button onClick={(handleTurn)} disabled={sortedFighters.length === 0}>Next Turn</button>
-            <button onClick={(handleClearBattle)}>Clear Battle</button>
+
             <ol className="list-group list-group-numbered">
                 {sortedFighters.map((f, index) => (
                     <li key={f.id}
-                        className={index === currentTurn ? "list-group-item active" : "list-group-item"}
+                        className={index === currentTurn
+                            ? "list-group-item list-group-item-warning d-flex justify-content-between align-items-center"
+                            : "list-group-item d-flex justify-content-between align-items-center"}
                     >
-                        {f.name} (Initiative: {f.initiative}) (HP: {f.hp})
-                        <button onClick={() => handleChangeHP(f.id, -Math.abs(Number(amount)))}>Damage</button>
-                        <button onClick={() => handleChangeHP(f.id, Math.abs(Number(amount)))}>Heal</button>
-                        <button onClick={() => handleRemove(f.id)}>Remove</button>
+                        {f.name} (Initiative: {f.initiative})
+                        <div>
+                            <span class="badge text-bg-primary rounded-pill">HP: {f.hp}</span>
+                            <button
+                                onClick={() => handleChangeHP(f.id, -Math.abs(Number(amount)))}
+                                className="btn btn-sm btn-danger me-1">
+                                Damage
+                            </button>
+                            <button
+                                onClick={() => handleChangeHP(f.id, Math.abs(Number(amount)))}
+                                className="btn btn-sm btn-success me-1"
+                            >
+                                Heal
+                            </button>
+                            <button
+                                onClick={() => handleRemove(f.id)}
+                                className="btn btn-sm btn-secondary"
+                            >
+                                Remove
+                            </button>
+
+                        </div>
+
+
                     </li>
+
                 ))}
             </ol>
         </div>

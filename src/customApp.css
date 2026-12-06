@@ -1,0 +1,19 @@
+body {
+    background: radial-gradient(circle at top, #b22222 0%, #3b0000 70%);
+    background-attachment: fixed;
+    color: white;
+}
+
+.btn-join {
+    background-color: #f4c430;
+    color: #2b0000;
+    font-weight: 700;
+}
+
+.btn-join:hover {
+    background-color: #ffd54a;
+}
+
+.btn-join:focus-visible {
+    outline: 3px solid #ffffff;
+}
