@@ -67,6 +67,7 @@ export default function TurnTracker(
                     <label htmlFor="fighter-name">Name</label>
                     <input
                         id="fighter-name"
+                        required
                         className="form-control"
                         value={name}
                         onChange={(n) => setName(n.target.value)}
@@ -77,6 +78,7 @@ export default function TurnTracker(
                     <label htmlFor="fighter-initiative">Initiative</label>
                     <input
                         id="fighter-initiative"
+                        required
                         className="form-control"
                         type="number"
                         value={initiative}
@@ -88,6 +90,7 @@ export default function TurnTracker(
                     <label htmlFor="fighter-hp">HP</label>
                     <input
                         id="fighter-hp"
+                        required
                         className="form-control"
                         type="number"
                         value={hp}
@@ -102,7 +105,7 @@ export default function TurnTracker(
             <h2>Round: {round} </h2>
             <button
                 onClick={(handleTurn)} disabled={sortedFighters.length === 0}
-                className="btn btn-join w-25">
+                className="btn btn-join w-25 me-2">
                 Next Turn
             </button>
             <button
@@ -134,7 +137,7 @@ export default function TurnTracker(
                     >
                         {f.name} (Initiative: {f.initiative})
                         <div>
-                            <span class="badge text-bg-primary rounded-pill">HP: {f.hp}</span>
+                            <span className="badge text-bg-primary rounded-pill me-2">HP: {f.hp}</span>
                             <button
                                 onClick={() => handleChangeHP(f.id, -Math.abs(Number(amount)))}
                                 className="btn btn-sm btn-danger me-1">
@@ -169,8 +172,8 @@ TurnTracker.propTypes = {
         PropTypes.shape({
             id: PropTypes.string.isRequired,
             name: PropTypes.string.isRequired,
-            initiative: PropTypes.string.isRequired,
-            hp: PropTypes.string.isRequired,
+            initiative: PropTypes.number.isRequired,
+            hp: PropTypes.number.isRequired,
         })
     ).isRequired,
     setFighters: PropTypes.func.isRequired,

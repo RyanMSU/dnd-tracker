@@ -4,7 +4,7 @@ import MonsterList from "./components/MonsterList.jsx";
 import MonsterDetail from "./components/MonsterDetail.jsx";
 import TurnTracker from "./components/TurnTracker.jsx";
 import useLocalStorage from "./hooks/useLocalStorage.js";
-import { useState } from "react";
+import About from "./components/About.jsx";
 
 function Layout() {
   return (
@@ -26,7 +26,6 @@ function Layout() {
 }
 
 
-const About = () => <h1>About</h1>;
 const NotFound = () => <h1>404: Page not found</h1>;
 
 export default function App() {
